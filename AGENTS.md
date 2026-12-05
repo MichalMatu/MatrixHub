@@ -186,6 +186,14 @@ Core module directories:
   inside the relevant card header, toolbar, alert, or existing content surface
   so they never push cards downward.
 
+## QA workspace and storage policy
+
+- Reuse the registered managed checkout, compatible incremental PlatformIO builds, host SDKs, package-manager stores and browser cache.
+- Never create per-test checkout clones or archive complete QA workspaces, including after failed tests. Do not retain copies of `.git`, dependency trees or reproducible build caches as routine QA evidence.
+- Keep the exact source SHA, selected checks, outcome, necessary diagnostics and unique unpublished work. Remove only disposable test outputs after descendants exit and durable evidence exists, regardless of outcome.
+- Preserve required release firmware, matching debug evidence and authorized rollback state. Do not clean active work or an owner's checkout.
+- Do not add a cache manager, archive manager or scheduled cleanup service.
+
 ## Testing Guidance
 
 - For firmware logic that can run on host, add or update `pio test -e native`
